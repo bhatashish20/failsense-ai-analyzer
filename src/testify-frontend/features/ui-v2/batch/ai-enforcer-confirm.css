@@ -1,0 +1,175 @@
+/* Run AI Enforcer / AI Triage — pre-flight confirmation (TestBatchPage) */
+
+.aie-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10060;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(5px);
+}
+
+.aie-confirm-card {
+  width: min(32rem, 100%);
+  padding: 1.25rem 1.35rem 1.35rem;
+  border-radius: 12px;
+  background: linear-gradient(165deg, #1e293b 0%, #111827 100%);
+  border: 1px solid rgba(45, 212, 191, 0.45);
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(45, 212, 191, 0.12),
+    0 0 28px rgba(45, 212, 191, 0.18);
+  color: #e2e8f0;
+}
+
+.aie-confirm-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.aie-confirm-header-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.aie-confirm-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  padding-top: 0.15rem;
+}
+
+.aie-confirm-robot {
+  width: 1.35rem;
+  height: 1.35rem;
+  color: #2dd4bf;
+  flex-shrink: 0;
+}
+
+.aie-confirm-warn-triangle {
+  font-size: 1.1rem;
+  line-height: 1;
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+.aie-confirm-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #f8fafc;
+  letter-spacing: -0.01em;
+}
+
+.aie-confirm-close {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  margin: -0.25rem -0.2rem 0 0;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 0.12s ease,
+    background-color 0.12s ease;
+}
+
+.aie-confirm-close:hover {
+  color: #e2e8f0;
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.aie-confirm-body {
+  padding-right: 0.25rem;
+}
+
+.aie-confirm-desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.aie-confirm-desc strong {
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.aie-confirm-prompt {
+  margin: 1rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #f8fafc;
+}
+
+.aie-confirm-actions {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+}
+
+.aie-confirm-btn {
+  min-width: 5.5rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.aie-confirm-btn--cancel {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #94a3b8;
+}
+
+.aie-confirm-btn--cancel:hover {
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.aie-confirm-btn--primary {
+  border: none;
+  color: #0f172a;
+  background: linear-gradient(180deg, #2dd4bf 0%, #14b8a6 100%);
+  box-shadow:
+    0 2px 12px rgba(45, 212, 191, 0.35),
+    0 0 0 1px rgba(45, 212, 191, 0.25);
+}
+
+.aie-confirm-btn--primary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 4px 16px rgba(45, 212, 191, 0.45),
+    0 0 0 1px rgba(45, 212, 191, 0.3);
+}
+
+.aie-confirm-btn--primary:active,
+.aie-confirm-btn--cancel:active {
+  transform: translateY(0);
+}

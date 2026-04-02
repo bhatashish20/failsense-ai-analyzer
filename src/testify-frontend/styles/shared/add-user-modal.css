@@ -1,0 +1,323 @@
+/* ===================== Add User Modal Overlay ===================== */
+.add-user-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(var(--color-black-500-rgb), 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 1rem;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.add-user-modal-content {
+  background: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 25px rgba(var(--color-black-500-rgb), 0.3);
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUp 0.2s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.add-user-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--color-white-400);
+  background: var(--color-white-200);
+}
+
+.add-user-modal-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-black-100);
+}
+
+.add-user-modal-close {
+  background: none;
+  border: none;
+  color: var(--color-gray-400);
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-user-modal-close:hover {
+  color: var(--color-gray-800);
+  background: var(--color-white-400);
+}
+
+.add-user-modal-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.add-user-modal-body form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.add-user-modal-body label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-weight: 500;
+  color: var(--color-gray-800);
+  font-size: 14px;
+}
+
+.add-user-modal-body input,
+.add-user-modal-body select {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-gray-100);
+  border-radius: 0.375rem;
+  font-size: 14px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.add-user-modal-body input:focus,
+.add-user-modal-body select:focus {
+  outline: none;
+  border-color: var(--color-green-400);
+  box-shadow: 0 0 0 3px rgba(var(--color-green-400-rgb), 0.1);
+}
+
+.add-user-modal-readonly-field {
+  padding: 0.625rem 0.75rem;
+  font-size: 14px;
+  color: var(--color-gray-800);
+  background: var(--color-white-200);
+  border: 1px solid var(--color-white-400);
+  border-radius: 0.375rem;
+}
+
+.theme-dark .add-user-modal-readonly-field {
+  color: var(--color-white-400);
+  background: rgba(var(--color-black-200-rgb), 0.5);
+  border-color: rgba(var(--color-gray-600-rgb), 0.6);
+}
+
+.add-user-modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-white-400);
+}
+
+.add-user-modal-actions .button {
+  padding: 0.625rem 1.25rem;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.add-user-modal-actions .button:not(.secondary) {
+  background: linear-gradient(
+    135deg,
+    var(--color-green-300),
+    var(--color-green-400)
+  );
+  color: var(--color-white-100);
+}
+
+.add-user-modal-actions .button:not(.secondary):hover:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    var(--color-green-400),
+    var(--color-green-500)
+  );
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(var(--color-green-300-rgb), 0.25);
+}
+
+.add-user-modal-actions .button.secondary {
+  background: var(--color-white-400);
+  color: var(--color-gray-800);
+}
+
+.add-user-modal-actions .button.secondary:hover {
+  background: var(--color-white-400);
+}
+
+.add-user-modal-actions .button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.add-user-required {
+  color: var(--color-red-400);
+  margin-left: 2px;
+}
+
+.add-user-error {
+  color: var(--color-red-400);
+  font-size: 14px;
+  margin: 0.25rem 0 0 0;
+  padding: 0;
+}
+
+.add-user-error::before {
+  content: "* ";
+  color: var(--color-red-400);
+}
+
+.add-user-error-box {
+  padding: 0.75rem 1rem;
+  background: var(--color-red-100);
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  color: var(--color-red-400);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* ===================== Dark Theme ===================== */
+.theme-dark .add-user-modal-overlay {
+  background-color: rgba(var(--color-black-500-rgb), 0.7);
+}
+
+.theme-dark .add-user-modal-content {
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(var(--color-gray-600-rgb), 0.6);
+}
+
+.theme-dark .add-user-modal-header {
+  background: rgba(var(--color-black-200-rgb), 0.85);
+  border-bottom: 1px solid rgba(var(--color-gray-500-rgb), 0.5);
+}
+
+.theme-dark .add-user-modal-title {
+  color: var(--color-white-200);
+}
+
+.theme-dark .add-user-modal-close {
+  color: var(--color-gray-200);
+}
+
+.theme-dark .add-user-modal-close:hover {
+  color: var(--color-gray-100);
+  background: rgba(var(--color-gray-600-rgb), 0.5);
+}
+
+.theme-dark .add-user-modal-body label {
+  color: var(--color-white-400);
+}
+
+.theme-dark .add-user-modal-body input,
+.theme-dark .add-user-modal-body select {
+  background: rgba(var(--color-black-200-rgb), 0.85);
+  border-color: rgba(var(--color-gray-600-rgb), 0.6);
+  color: var(--color-white-400);
+}
+
+.theme-dark .add-user-modal-body input:focus,
+.theme-dark .add-user-modal-body select:focus {
+  border-color: var(--color-green-300);
+  box-shadow: 0 0 0 3px rgba(var(--color-green-300-rgb), 0.2);
+}
+
+.theme-dark .add-user-modal-actions {
+  border-top: 1px solid rgba(var(--color-gray-500-rgb), 0.5);
+}
+
+.theme-dark .add-user-modal-actions .button.secondary {
+  background: rgba(var(--color-gray-600-rgb), 0.5);
+  color: var(--color-gray-100);
+}
+
+.theme-dark .add-user-modal-actions .button.secondary:hover {
+  background: rgba(var(--color-gray-500-rgb), 0.6);
+}
+
+.theme-dark .add-user-required {
+  color: var(--color-red-400);
+}
+
+.theme-dark .add-user-error {
+  color: var(--color-red-400);
+}
+
+.theme-dark .add-user-error::before {
+  color: var(--color-red-400);
+}
+
+.theme-dark .add-user-error-box {
+  background: rgba(var(--color-red-400-rgb), 0.2);
+  border-color: rgba(var(--color-red-300-rgb), 0.5);
+  color: var(--color-red-400);
+}
+
+/* ===================== Mobile Responsive ===================== */
+@media (max-width: 768px) {
+  .add-user-modal-overlay {
+    padding: 0.5rem;
+  }
+
+  .add-user-modal-content {
+    max-width: 100%;
+    max-height: 95vh;
+  }
+
+  .add-user-modal-header {
+    padding: 1rem;
+  }
+
+  .add-user-modal-title {
+    font-size: 1.125rem;
+  }
+
+  .add-user-modal-body {
+    padding: 1rem;
+  }
+
+  .add-user-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .add-user-modal-actions .button {
+    width: 100%;
+  }
+}

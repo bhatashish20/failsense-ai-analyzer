@@ -1,0 +1,714 @@
+/* ===================== Users Section Container ===================== */
+.users-section {
+  background: var(
+    --color-white-200
+  ); /* A subtle light grey for users section */
+  border: 1px solid var(--color-white-400);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  margin-top: 1rem;
+  box-shadow: 0 1px 2px rgba(var(--color-black-500-rgb), 0.03); /* Subtle shadow */
+  font-family: var(--font-family-base);
+}
+
+.theme-dark .users-section {
+  background: rgba(var(--color-black-200-rgb), 0.85);
+  border: 1px solid rgba(var(--color-gray-600-rgb), 0.6);
+}
+
+/* ===================== Users Section Header ===================== */
+.users-section-header {
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-family: var(--font-family-base);
+  color: var(--color-black-100);
+  margin: 0 0 1rem 0;
+  padding: 0;
+  background: none;
+  border: none;
+  letter-spacing: normal;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.theme-dark .users-section-header {
+  color: var(--color-white-200);
+}
+
+.users-section-title {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: normal;
+  background: none;
+  border: none;
+}
+
+.users-refresh-button {
+  background: none;
+  border: none;
+  padding: 0.375rem;
+  cursor: pointer;
+  color: var(--color-gray-400);
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.users-refresh-button:hover:not(:disabled) {
+  color: var(--color-green-400);
+  background-color: rgba(var(--color-green-300-rgb), 0.1);
+}
+
+.users-refresh-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.users-refresh-button svg {
+  transition: transform 0.3s ease;
+}
+
+.users-refresh-button:not(:disabled):hover svg {
+  transform: rotate(180deg);
+}
+
+.theme-dark .users-refresh-button {
+  color: var(--color-gray-200);
+}
+
+.theme-dark .users-refresh-button:hover:not(:disabled) {
+  color: var(--color-green-300);
+  background-color: rgba(var(--color-green-300-rgb), 0.2);
+}
+
+/* ===================== Users Controls Layout ===================== */
+.users-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  gap: 1rem;
+}
+
+.users-controls .input-group {
+  flex: 1;
+  max-width: 300px;
+  position: relative;
+}
+
+.users-controls .input-group-field {
+  width: 100%;
+  min-width: 200px;
+  padding: 10px 36px 10px 12px;
+  font-size: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--color-white-400);
+  background: var(--color-white-100);
+  color: var(--color-black-100);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.users-controls .input-group-field:focus {
+  outline: none;
+  border-color: var(--color-green-400);
+  box-shadow: 0 0 0 3px rgba(var(--color-green-400-rgb), 0.1);
+}
+
+.theme-dark .users-controls .input-group-field {
+  background: rgba(var(--color-black-200-rgb), 0.85);
+  border-color: rgba(var(--color-gray-600-rgb), 0.6);
+  color: var(--color-white-400);
+}
+
+.theme-dark .users-controls .input-group-field:focus {
+  border-color: var(--color-green-300);
+  box-shadow: 0 0 0 3px rgba(var(--color-green-300-rgb), 0.2);
+}
+
+.theme-dark .users-controls .input-group-field::placeholder {
+  color: var(--color-gray-400);
+}
+
+.users-search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: var(--color-gray-400);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  opacity: 0.7;
+}
+
+.users-search-clear:hover {
+  color: var(--color-gray-800);
+  opacity: 1;
+  background-color: rgba(var(--color-black-500-rgb), 0.05);
+}
+
+.users-search-clear:focus {
+  outline: 2px solid var(--color-green-400);
+  outline-offset: 2px;
+}
+
+.theme-dark .users-search-clear {
+  color: var(--color-gray-200);
+}
+
+.theme-dark .users-search-clear:hover {
+  color: var(--color-white-400);
+  background-color: rgba(var(--color-white-100-rgb), 0.1);
+}
+
+.theme-dark .users-search-clear:focus {
+  outline-color: var(--color-green-300);
+}
+
+.users-controls .input-group-label {
+  margin-right: 0.75rem;
+}
+
+.users-controls .button {
+  flex-shrink: 0;
+}
+
+/* ===================== Role Tabs ===================== */
+.users-role-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+}
+
+.users-role-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-gray-100);
+  border-radius: 0.375rem;
+  background: var(--color-white-100);
+  color: var(--color-gray-800);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.users-role-tab:hover {
+  background-color: var(--color-white-400);
+  border-color: var(--color-gray-200);
+  color: var(--color-black-100);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(var(--color-black-500-rgb), 0.1);
+}
+
+.users-role-tab.active {
+  border-bottom: 3px solid var(--color-green-400);
+  border-radius: 0.375rem 0.375rem 0 0;
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.users-role-tab.active:hover {
+  border-bottom-color: var(--color-green-500);
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+.users-role-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 20px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--color-green-100);
+  color: var(--color-green-500);
+}
+
+.theme-dark .users-role-tab {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--color-gray-900-rgb), 0.92),
+    rgba(var(--color-black-100-rgb), 0.92)
+  );
+  border: 1px solid rgba(var(--color-gray-500-rgb), 0.6);
+  color: var(--color-white-200);
+  box-shadow: 0 14px 32px rgba(var(--color-black-300-rgb), 0.55);
+}
+
+.theme-dark .users-role-tab:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--color-gray-600-rgb), 0.95),
+    rgba(var(--color-gray-800-rgb), 0.95)
+  );
+  border-color: rgba(var(--color-gray-400-rgb), 0.75);
+}
+
+.theme-dark .users-role-tab.active {
+  border-bottom: 3px solid var(--color-green-400);
+  background: rgba(var(--color-gray-500-rgb), 0.6);
+}
+
+.theme-dark .users-role-tab.active:hover {
+  border-bottom-color: var(--color-green-500);
+  background: rgba(var(--color-gray-500-rgb), 0.75);
+}
+
+.theme-dark .users-role-tab-count {
+  background: rgba(var(--color-green-300-rgb), 0.2);
+  color: var(--color-green-300);
+}
+
+.users-role-tabs + .users-table-container {
+  margin-top: 0.1rem;
+}
+
+/* ===================== Users Count Badge ===================== */
+.users-count {
+  display: inline-block;
+  background: var(--color-green-100);
+  color: var(--color-green-500);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  margin-left: 6px;
+}
+
+.theme-dark .users-count {
+  background: rgba(var(--color-green-300-rgb), 0.2);
+  color: var(--color-green-300);
+}
+
+/* ===================== Users Table Container ===================== */
+.users-table-container {
+  border-radius: 8px;
+  border: 1px solid var(--color-white-400);
+  overflow: hidden;
+  background-color: var(--color-white-100);
+  margin-top: 1rem;
+}
+
+.theme-dark .users-table-container {
+  background-color: var(--color-gray-1000-alpha-90);
+  border: 1px solid rgba(var(--color-gray-600-rgb), 0.65);
+  box-shadow: none;
+}
+
+/* ===================== Users Table ===================== */
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.users-table thead tr {
+  background-color: var(--color-white-200);
+  border-bottom: 1px solid var(--color-white-400);
+}
+
+.theme-dark .users-table thead tr {
+  background-color: rgba(var(--color-black-200-rgb), 0.85);
+  border-bottom: 1px solid rgba(var(--color-gray-500-rgb), 0.5);
+}
+
+.users-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: bold;
+  font-size: 12px;
+  color: var(--color-gray-800);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Consistent column widths across all role sections */
+.users-table th:nth-child(1),
+.users-table td:nth-child(1) {
+  width: 52px;
+  min-width: 52px;
+  max-width: 52px;
+  text-align: center;
+  padding-left: 12px;
+  padding-right: 8px;
+}
+
+.users-table th:nth-child(2),
+.users-table td:nth-child(2) {
+  width: 14%;
+}
+
+.users-table th:nth-child(3),
+.users-table td:nth-child(3) {
+  width: 14%;
+}
+
+.users-table th:nth-child(4),
+.users-table td:nth-child(4) {
+  width: 32%;
+}
+
+.users-table th:nth-child(5),
+.users-table td:nth-child(5) {
+  width: 18%;
+}
+
+.users-table th:nth-child(6),
+.users-table td:nth-child(6) {
+  width: 110px;
+  min-width: 110px;
+}
+
+.users-table td.users-table-avatar-cell {
+  overflow: visible;
+  vertical-align: middle;
+}
+
+.users-table-avatar-col {
+  font-size: 10px;
+}
+
+.users-table__avatar {
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--color-white-400);
+  box-sizing: border-box;
+}
+
+.theme-dark .users-table__avatar {
+  border-color: rgba(var(--color-gray-600-rgb), 0.65);
+}
+
+img.users-table__avatar {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  object-fit: cover;
+}
+
+span.users-table__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-white-100);
+  background: linear-gradient(
+    135deg,
+    var(--color-green-400),
+    var(--color-green-300)
+  );
+}
+
+.theme-dark .users-table th {
+  color: var(--color-gray-100);
+}
+
+.users-table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--color-white-400);
+  font-size: 14px;
+  color: var(--color-gray-800);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Allow email cell to wrap if needed */
+.users-table td.email-cell {
+  white-space: normal;
+  word-break: break-all;
+}
+
+.theme-dark .users-table td {
+  border-bottom: 1px solid rgba(var(--color-gray-700-rgb), 0.6);
+  color: var(--color-white-400);
+}
+
+.users-table tbody tr {
+  cursor: default;
+  transition: background-color 0.2s ease;
+}
+
+.users-table tbody tr:nth-child(even) {
+  background-color: var(--color-white-200);
+}
+
+.theme-dark .users-table tbody tr:nth-child(even) {
+  background-color: rgba(var(--color-black-200-rgb), 0.95);
+}
+
+.users-table tbody tr:hover {
+  background-color: var(--color-white-400);
+}
+
+.theme-dark .users-table tbody tr:hover {
+  background-color: rgba(var(--color-gray-600-rgb), 0.4);
+}
+
+.users-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ===================== Email Cell ===================== */
+.email-cell {
+  font-family: var(--font-family-code);
+  font-size: 13px;
+}
+
+/* ===================== Role Badge ===================== */
+/* All roles use the same chip style (guest). */
+.role-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  text-transform: capitalize;
+  background: var(--color-white-300);
+  color: var(--color-gray-300);
+  border: 1px solid var(--color-gray-100);
+}
+
+.theme-dark .role-badge {
+  background: rgba(var(--color-gray-600-rgb), 0.5);
+  color: var(--color-gray-100);
+  border: 1px solid rgba(var(--color-gray-200-rgb), 0.5);
+}
+
+/* ===================== Empty State ===================== */
+.empty-cell {
+  text-align: center;
+  color: var(--color-gray-300);
+  padding: 2rem;
+  font-style: italic;
+}
+
+.theme-dark .empty-cell {
+  color: var(--color-gray-100);
+}
+
+/* ===================== Loading State ===================== */
+.loading-cell {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.users-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--color-green-400);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.users-loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(var(--color-green-300-rgb), 0.2);
+  border-top: 3px solid var(--color-green-300);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.theme-dark .users-loading {
+  color: var(--color-green-300);
+}
+
+.theme-dark .users-loading-spinner {
+  border-color: rgba(var(--color-green-300-rgb), 0.3);
+  border-top-color: var(--color-green-300);
+}
+
+/* ===================== Add User Button ===================== */
+.add-user-button {
+  background: var(--color-green-400);
+  color: var(--color-white-100);
+  border: none;
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===================== Delete User Button ===================== */
+.delete-user-button {
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+  color: var(--color-gray-400);
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.delete-user-button:hover {
+  background-color: var(--color-red-100);
+  color: var(--color-red-400);
+}
+
+.delete-user-button:focus {
+  outline: 2px solid var(--color-red-400);
+  outline-offset: 2px;
+}
+
+.theme-dark .delete-user-button {
+  color: var(--color-gray-200);
+}
+
+.theme-dark .delete-user-button:hover {
+  background-color: rgba(var(--color-red-400-rgb), 0.2);
+  color: var(--color-red-400);
+}
+
+.theme-dark .delete-user-button:focus {
+  outline-color: var(--color-red-400);
+}
+
+/* ===================== Edit User Button ===================== */
+.users-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.edit-user-button {
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+  color: var(--color-gray-400);
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.edit-user-button:hover {
+  background-color: rgba(var(--color-green-300-rgb), 0.15);
+  color: var(--color-green-400);
+}
+
+.edit-user-button:focus {
+  outline: 2px solid var(--color-green-400);
+  outline-offset: 2px;
+}
+
+.theme-dark .edit-user-button {
+  color: var(--color-gray-200);
+}
+
+.theme-dark .edit-user-button:hover {
+  background-color: rgba(var(--color-green-300-rgb), 0.25);
+  color: var(--color-green-300);
+}
+
+/* ===================== Success Message ===================== */
+.users-section .callout.success {
+  background-color: var(--color-green-100);
+  color: var(--color-green-300);
+  border: 1px solid rgba(var(--color-green-300-rgb), 0.2);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin-top: 12px;
+  font-weight: 500;
+}
+
+.theme-dark .users-section .callout.success {
+  background-color: rgba(var(--color-green-300-rgb), 0.15);
+  color: var(--color-green-300);
+  border-color: rgba(var(--color-green-300-rgb), 0.3);
+}
+
+/* ===================== Role Sections ===================== */
+.users-role-section {
+  margin-top: 1.5rem;
+}
+
+.users-role-section:first-of-type {
+  margin-top: 0;
+}
+
+.users-role-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-white-400);
+}
+
+.theme-dark .users-role-header {
+  border-bottom-color: rgba(var(--color-gray-600-rgb), 0.6);
+}
+
+.users-role-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-black-100);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.theme-dark .users-role-title {
+  color: var(--color-white-200);
+}
+
+.users-role-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-green-100);
+  color: var(--color-green-500);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 24px;
+  height: 20px;
+}
+
+.theme-dark .users-role-count {
+  background: rgba(var(--color-green-300-rgb), 0.2);
+  color: var(--color-green-300);
+}

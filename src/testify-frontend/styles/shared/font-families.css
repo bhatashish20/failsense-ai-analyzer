@@ -1,0 +1,7 @@
+/* ===================== Font Families ===================== */
+:root {
+  --font-family-code: "Monaco", "Menlo", "Ubuntu Mono", monospace;
+  --font-family-base:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
+    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+}

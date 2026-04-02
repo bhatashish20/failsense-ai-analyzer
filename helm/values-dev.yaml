@@ -1,0 +1,320 @@
+applicationName: sdet-analytics
+nameOverride: sdet-analytics
+fullnameOverride: sdet-analytics
+
+env:
+  - name: AWS_ACCESS_KEY_ID
+    valueFrom:
+      secretKeyRef:
+        key: AWS_ACCESS_KEY_ID
+        name: sdet-analytics
+  - name: AWS_SECRET_ACCESS_KEY
+    valueFrom:
+      secretKeyRef:
+        key: AWS_SECRET_ACCESS_KEY
+        name: sdet-analytics
+  - name: AWS_REGION
+    valueFrom:
+      secretKeyRef:
+        key: AWS_REGION
+        name: sdet-analytics
+  - name: BACKEND_PORT
+    valueFrom:
+      secretKeyRef:
+        key: BACKEND_PORT
+        name: sdet-analytics
+  - name: DATABASE_URL
+    valueFrom:
+      secretKeyRef:
+        key: DATABASE_URL
+        name: sdet-analytics
+  - name: DB_HOST
+    valueFrom:
+      secretKeyRef:
+        key: DB_HOST
+        name: sdet-analytics
+  - name: DB_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        key: DB_PASSWORD
+        name: sdet-analytics
+  - name: DB_USERNAME
+    valueFrom:
+      secretKeyRef:
+        key: DB_USERNAME
+        name: sdet-analytics
+  - name: DEBUG_CHANNEL_WEBHOOK_URL
+    valueFrom:
+      secretKeyRef:
+        key: DEBUG_CHANNEL_WEBHOOK_URL
+        name: sdet-analytics
+  - name: FRONTEND_HOST
+    valueFrom:
+      secretKeyRef:
+        key: FRONTEND_HOST
+        name: sdet-analytics
+  - name: JIRA_API_TOKEN
+    valueFrom:
+      secretKeyRef:
+        key: JIRA_API_TOKEN
+        name: sdet-analytics
+  - name: API_TESTS_GITHUB_REPO
+    valueFrom:
+      secretKeyRef:
+        key: API_TESTS_GITHUB_REPO
+        name: sdet-analytics
+  - name: API_TESTS_WORKFLOW_FILE
+    valueFrom:
+      secretKeyRef:
+        key: API_TESTS_WORKFLOW_FILE
+        name: sdet-analytics
+  - name: LEGACY_UI_GITHUB_REPO
+    valueFrom:
+      secretKeyRef:
+        key: LEGACY_UI_GITHUB_REPO
+        name: sdet-analytics
+  - name: LEGACY_UI_WORKFLOW_FILE
+    valueFrom:
+      secretKeyRef:
+        key: LEGACY_UI_WORKFLOW_FILE
+        name: sdet-analytics
+  - name: TESTIFY_GITHUB_TOKEN
+    valueFrom:
+      secretKeyRef:
+        key: TESTIFY_GITHUB_TOKEN
+        name: sdet-analytics
+  - name: SQS_API_TEST_INFO_QUEUE
+    valueFrom:
+      secretKeyRef:
+        key: SQS_API_TEST_INFO_QUEUE
+        name: sdet-analytics
+  - name: SQS_API_TEST_RESULTS_QUEUE
+    valueFrom:
+      secretKeyRef:
+        key: SQS_API_TEST_RESULTS_QUEUE
+        name: sdet-analytics
+  - name: SQS_TAAP_MOMENTIC_QUEUE
+    valueFrom:
+      secretKeyRef:
+        key: SQS_TAAP_MOMENTIC_QUEUE
+        name: sdet-analytics
+  - name: SQS_UI_TEST_INFO_QUEUE
+    valueFrom:
+      secretKeyRef:
+        key: SQS_UI_TEST_INFO_QUEUE
+        name: sdet-analytics
+  - name: SQS_UI_TEST_INFO_2_QUEUE
+    valueFrom:
+      secretKeyRef:
+        key: SQS_UI_TEST_INFO_2_QUEUE
+        name: sdet-analytics        
+  - name: SQS_UI_TEST_RESULTS_QUEUE
+    valueFrom:
+      secretKeyRef:
+        key: SQS_UI_TEST_RESULTS_QUEUE
+        name: sdet-analytics
+  - name: SQS_UI_TEST_RESULTS_2_QUEUE
+    valueFrom:
+      secretKeyRef:
+        key: SQS_UI_TEST_RESULTS_2_QUEUE
+        name: sdet-analytics
+  - name: TEST_RESULTS_CHANNEL_WEBHOOK_URL
+    valueFrom:
+      secretKeyRef:
+        key: TEST_RESULTS_CHANNEL_WEBHOOK_URL
+        name: sdet-analytics
+  - name: USE_SQS
+    valueFrom:
+      secretKeyRef:
+        key: USE_SQS
+        name: sdet-analytics
+  - name: S3_PROFILE_PICTURES_BUCKET
+    valueFrom:
+      secretKeyRef:
+        key: S3_PROFILE_PICTURES_BUCKET
+        name: sdet-analytics
+
+replicaCount: 1
+image:
+  repository: 708386449780.dkr.ecr.us-east-1.amazonaws.com/sdet-analytics
+  tag: latest
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+
+serviceAccount:
+  create: true
+  automount: true
+  annotations: {}
+  name: "sdet-analytics"
+
+podAnnotations: {}
+podLabels:
+  app.kubernetes.io/name: sdet-analytics
+  app.kubernetes.io/instance: sdet-analytics
+
+matchLabels:
+  app.kubernetes.io/name: sdet-analytics
+  app.kubernetes.io/instance: sdet-analytics
+
+commonLabels:
+  app.kubernetes.io/name: sdet-analytics
+  app.kubernetes.io/instance: sdet-analytics
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1001
+  runAsGroup: 1001
+
+securityContext:
+  capabilities:
+    drop:
+      - ALL
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: true
+  defaultHost: "testify.develop.entrata.io"
+  className: "alb"
+  annotations: 
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:388604198110:certificate/65648604-41d0-44a8-a91c-540874edafc6
+  hosts:
+    - host: testify.develop.entrata.io
+      paths:
+        - path: /
+          pathType: Prefix
+
+probes:
+  startupProbe:
+    httpGet:
+      path: /health
+      port: 8080
+      scheme: HTTP
+    initialDelaySeconds: 30
+  livenessProbe:
+    httpGet:
+      path: /health
+      port: 8080
+      scheme: HTTP
+    initialDelaySeconds: 30
+  readinessProbe:
+    httpGet:
+      path: /health
+      port: 8080
+      scheme: HTTP
+    initialDelaySeconds: 30
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 2Gi
+  requests:
+    cpu: 500m
+    memory: 1Gi
+
+autoscaling:
+  enabled: false
+  minReplicas: 4
+  maxReplicas: 100
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+
+volumes:
+  - name: tmp-volume
+    emptyDir: {}
+
+volumeMounts:
+  - name: tmp-volume
+    mountPath: /tmp
+
+
+externalSecrets:
+  enabled: true
+  refreshInterval: "1h0m0s"
+  region: "us-east-1"
+  secretStore:
+    kind: "ClusterSecretStore"
+    name: "aws-secretsmanager"
+  provider:
+    aws:
+      region: "us-east-1"
+      service: "SecretsManager"
+  secretName: "k8s/sdet-analytics"
+  data:
+    - secretKey: "AWS_ACCESS_KEY_ID" 
+    - secretKey: "AWS_SECRET_ACCESS_KEY"
+    - secretKey: "AWS_REGION"
+    - secretKey: "BACKEND_PORT"
+    - secretKey: "DATABASE_URL"
+    - secretKey: "DB_HOST" 
+    - secretKey: "DB_PASSWORD"
+    - secretKey: "DB_USERNAME"
+    - secretKey: "DEBUG_CHANNEL_WEBHOOK_URL"
+    - secretKey: "FRONTEND_HOST"
+    - secretKey: "JIRA_API_TOKEN"
+    - secretKey: "API_TESTS_GITHUB_REPO"
+    - secretKey: "API_TESTS_WORKFLOW_FILE"
+    - secretKey: "LEGACY_UI_GITHUB_REPO"
+    - secretKey: "LEGACY_UI_WORKFLOW_FILE"
+    - secretKey: "TESTIFY_GITHUB_TOKEN"
+    - secretKey: "SQS_API_TEST_INFO_QUEUE"
+    - secretKey: "SQS_API_TEST_RESULTS_QUEUE"
+    - secretKey: "SQS_TAAP_MOMENTIC_QUEUE"
+    - secretKey: "SQS_UI_TEST_INFO_QUEUE"
+    - secretKey: "SQS_UI_TEST_INFO_2_QUEUE"
+    - secretKey: "SQS_UI_TEST_RESULTS_QUEUE"
+    - secretKey: "SQS_UI_TEST_RESULTS_2_QUEUE"
+    - secretKey: "TEST_RESULTS_CHANNEL_WEBHOOK_URL"
+    - secretKey: "USE_SQS"
+    - secretKey: "S3_PROFILE_PICTURES_BUCKET"
+  target:
+    name: "sdet-analytics"
+    creationPolicy: "Owner"
+    deletionPolicy: "Retain"
+    template:
+      data:
+        AWS_ACCESS_KEY_ID: "{{ .AWS_ACCESS_KEY_ID }}"
+        AWS_SECRET_ACCESS_KEY: "{{ .AWS_SECRET_ACCESS_KEY }}"
+        AWS_REGION: "{{ .AWS_REGION }}"
+        BACKEND_PORT: "{{ .BACKEND_PORT }}"
+        DATABASE_URL: "{{ .DATABASE_URL }}"
+        DB_HOST: "{{ .DB_HOST }}"
+        DB_PASSWORD: "{{ .DB_PASSWORD }}"
+        DB_USERNAME: "{{ .DB_USERNAME }}"
+        DEBUG_CHANNEL_WEBHOOK_URL: "{{ .DEBUG_CHANNEL_WEBHOOK_URL }}"
+        FRONTEND_HOST: "{{ .FRONTEND_HOST }}"
+        JIRA_API_TOKEN: "{{ .JIRA_API_TOKEN }}"
+        API_TESTS_GITHUB_REPO: "{{ .API_TESTS_GITHUB_REPO }}"
+        API_TESTS_WORKFLOW_FILE: "{{ .API_TESTS_WORKFLOW_FILE }}"
+        LEGACY_UI_GITHUB_REPO: "{{ .LEGACY_UI_GITHUB_REPO }}"
+        LEGACY_UI_WORKFLOW_FILE: "{{ .LEGACY_UI_WORKFLOW_FILE }}"
+        TESTIFY_GITHUB_TOKEN: "{{ .TESTIFY_GITHUB_TOKEN }}"
+        SQS_API_TEST_INFO_QUEUE: "{{ .SQS_API_TEST_INFO_QUEUE }}"
+        SQS_API_TEST_RESULTS_QUEUE: "{{ .SQS_API_TEST_RESULTS_QUEUE }}"
+        SQS_TAAP_MOMENTIC_QUEUE: "{{ .SQS_TAAP_MOMENTIC_QUEUE }}"
+        SQS_UI_TEST_INFO_QUEUE: "{{ .SQS_UI_TEST_INFO_QUEUE }}"
+        SQS_UI_TEST_INFO_2_QUEUE: "{{ .SQS_UI_TEST_INFO_2_QUEUE }}"
+        SQS_UI_TEST_RESULTS_QUEUE: "{{ .SQS_UI_TEST_RESULTS_QUEUE }}"
+        SQS_UI_TEST_RESULTS_2_QUEUE: "{{ .SQS_UI_TEST_RESULTS_2_QUEUE }}"
+        TEST_RESULTS_CHANNEL_WEBHOOK_URL: "{{ .TEST_RESULTS_CHANNEL_WEBHOOK_URL }}"
+        USE_SQS: "{{ .USE_SQS }}"
+        S3_PROFILE_PICTURES_BUCKET: "{{ .S3_PROFILE_PICTURES_BUCKET }}"
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity:
+  nodeAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: "kubernetes.io/arch"
+              operator: "In"
+              values: ["amd64"]

@@ -1,0 +1,114 @@
+/* ===================== Layout ===================== */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--color-white-200);
+  --sidebar-width: 240px;
+}
+
+.app-layout:has(.sidebar.collapsed) {
+  --sidebar-width: 80px;
+}
+
+.main-layout {
+  position: relative;
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--color-white-200);
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===================== Main Content ===================== */
+.main-content {
+  flex: 1;
+  padding-top: 80px; /* Account for fixed header height */
+  background: linear-gradient(
+    135deg,
+    var(--color-white-200) 0%,
+    var(--color-white-400) 100%
+  );
+  overflow: visible;
+  min-height: 100vh;
+  margin: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Modern card container within main content */
+.main-content > .grid-container,
+.main-content > .grid-container-fluid {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.main-content .callout {
+  border: none;
+  border-radius: 0.75rem;
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease-in-out;
+}
+
+/* Dark theme variants */
+.theme-dark .app-layout {
+  background: var(--color-black-400);
+}
+
+.theme-dark .main-layout {
+  background: var(--color-black-400);
+}
+
+.theme-dark .main-content {
+  background: linear-gradient(
+    135deg,
+    rgba(10, 17, 33, 0.98) 0%,
+    rgba(var(--color-black-200-rgb), 0.95) 60%,
+    rgba(var(--color-black-100-rgb), 0.95) 100%
+  );
+}
+
+.theme-dark .main-content .callout {
+  box-shadow: 0 18px 38px rgba(6, 12, 26, 0.6);
+}
+
+/* ===================== Responsive Adjustments ===================== */
+@media (max-width: 768px) {
+  .main-layout {
+    margin-left: 200px; /* Adjust for smaller sidebar */
+  }
+}
+
+@media (max-width: 640px) {
+  .main-layout {
+    margin-left: 0; /* Remove sidebar margin on mobile */
+  }
+
+  .main-content {
+    padding-top: 80px; /* Smaller header on mobile */
+    background: linear-gradient(
+      135deg,
+      var(--color-white-200) 0%,
+      var(--color-white-400) 100%
+    );
+    min-height: calc(100vh - 80px); /* Ensure proper height on mobile */
+  }
+
+  .main-content .callout {
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .app-layout .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .app-layout.sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+}

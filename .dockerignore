@@ -1,0 +1,7 @@
+# Directories
+.github/
+node_modules/
+
+# Files
+Dockerfile
+README.md

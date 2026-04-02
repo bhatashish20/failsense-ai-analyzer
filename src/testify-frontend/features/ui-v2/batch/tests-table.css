@@ -1,0 +1,540 @@
+/* ui-v2 exclusive styles for TestsTable (rerun indicator, native checkboxes) */
+
+/*
+ * ---------------------------------------------------------------------------
+ * Tests table column model (`.card-header` grid inside each `.test-card`)
+ * ---------------------------------------------------------------------------
+ * Defined here only — `failed-tests-table.css` still has legacy flex rules for
+ * `.card-header`; this file overrides with `display: grid !important`.
+ *
+ * Column | Role              | Track (default breakpoint)           | Relative width
+ * -------|-------------------|--------------------------------------|------------------
+ *   1    | Row number        | fixed (--tests-table-col-row-num)    |
+ *   2    | Reviewed icon     | fixed (--tests-table-strip-reviewed-w)|
+ *   3    | Test name + meta  | minmax(min, 1.4fr)                   |
+ *   4    | Root cause / tasks| minmax(min, max)                     | Do not use fit-content(var()) here
+ *   5    | Failure + trailing| minmax(combined-min, 1.65fr)          | Inner grid: 1fr failure | attempts | labels
+ *
+ * Gap: `--tests-table-gap` between main 5 columns; `--tests-table-strip-column-gap` between
+ * failure / attempts / labels inside `.header-failure-labels` (tighter than main gap).
+ * Horizontal scroll: `.cards-wrapper { overflow-x: auto }` (see also base
+ * `failed-tests-table.css`) plus `.test-cards-container { width: max(100%, …) }`.
+ * Do not use `min(..., 1fr)` in track sizes — it is invalid and the whole
+ * `grid-template-columns` is dropped (single implicit column, stacked layout).
+ * ---------------------------------------------------------------------------
+ */
+
+.taap-batch-ui-v2 .failed-tests-container {
+  --tests-table-gap: 0.75rem;
+  /* Horizontal gap only between reviewed, attempt badge, and L3/manager strip (not main 3-col gap) */
+  --tests-table-strip-column-gap: 0.15rem;
+  /* Lines of failure summary before clamp (full text in click modal) */
+  --tests-table-failure-summary-line-clamp: 3;
+  /* Match .failure-text in failed-tests-table.css (max-height avoids 4th-line sliver with line-clamp) */
+  --tests-table-failure-text-fs: 0.8rem;
+  --tests-table-failure-text-lh: 1.3;
+  --tests-table-failure-text-pad-y: 0.25rem;
+  --tests-table-col-row-num: 2.25rem;
+  --tests-table-col-test-meta-min: 180px;
+  /* ~22px badge + small inset; wide track looked like extra gap before L3/manager */
+  --tests-table-col-attempts: 26px;
+  --tests-table-col-root-cause-min: 60px;
+  /* Hard cap — Jira/SDET links do not need to grow with the viewport */
+  --tests-table-col-root-cause-max: 7.5rem;
+  --tests-table-col-failure-min: 120px;
+  /* Reserved min width for test level + manager initials (header-right) */
+  --tests-table-col-labels-min: 3rem;
+  /*
+   * Reviewed icon column on `.card-header` (was inside failure strip).
+   * Fixed slots in `.header-failure-labels`: failure | attempts | labels.
+   */
+  --tests-table-strip-reviewed-w: 1.75rem;
+  --tests-table-strip-labels-w: 3.25rem;
+  /* failure | gap | attempts | gap | labels */
+  --tests-table-col-failure-trailing-min: calc(
+    var(--tests-table-col-failure-min) +
+    (2 * var(--tests-table-strip-column-gap)) +
+    var(--tests-table-col-attempts) +
+    var(--tests-table-strip-labels-w)
+  );
+  /* Matches .card-header horizontal padding (0.5rem + 0.5rem) in failed-tests-table.css */
+  --tests-table-card-header-padding-x: 1rem;
+  /* Checkbox column when bulk edit is on (~padding + control) */
+  --tests-table-bulk-checkbox: 2.75rem;
+  /*
+   * Minimum inline size of the grid + card-header padding. When the viewport
+   * (or parent) is narrower, `.cards-wrapper` scrolls horizontally.
+   */
+  --tests-table-min-grid-inline: calc(
+    var(--tests-table-col-row-num) +
+    var(--tests-table-strip-reviewed-w) +
+    var(--tests-table-col-test-meta-min) +
+    var(--tests-table-col-root-cause-min) +
+    var(--tests-table-col-failure-trailing-min) +
+    (4 * var(--tests-table-gap)) +
+    var(--tests-table-card-header-padding-x)
+  );
+}
+
+.taap-batch-ui-v2 .failed-tests-container .card-header {
+  display: grid !important;
+  grid-template-columns:
+    var(--tests-table-col-row-num)
+    var(--tests-table-strip-reviewed-w)
+    minmax(var(--tests-table-col-test-meta-min), 1.4fr)
+    minmax(
+      var(--tests-table-col-root-cause-min),
+      var(--tests-table-col-root-cause-max)
+    )
+    minmax(var(--tests-table-col-failure-trailing-min), 1.65fr);
+  align-items: center;
+  gap: var(--tests-table-gap);
+  flex-wrap: unset;
+  flex-direction: unset;
+  align-content: unset;
+}
+
+.taap-batch-ui-v2 .failed-tests-container .header-failure-labels {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    var(--tests-table-col-attempts)
+    var(--tests-table-strip-labels-w);
+  column-gap: var(--tests-table-strip-column-gap);
+  align-items: center;
+  justify-items: stretch;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* failed-tests-table sets .header-center { order: 3 } at 1024px — keep failure → attempts → labels */
+.taap-batch-ui-v2 .failed-tests-container
+  .header-failure-labels
+  > .header-center,
+.taap-batch-ui-v2
+  .failed-tests-container
+  .header-failure-labels
+  > .header-attempt-count,
+.taap-batch-ui-v2
+  .failed-tests-container
+  .header-failure-labels
+  > .header-right {
+  order: 0;
+}
+
+.taap-batch-ui-v2 .failed-tests-container .card-header > .row-number-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.taap-batch-ui-v2 .failed-tests-container .card-header > .status-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.taap-batch-ui-v2 .failed-tests-container .header-left {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Fill the meta column for ellipsis; undo global .test-name 450px/620px caps in this table */
+.taap-batch-ui-v2 .failed-tests-container .test-name-section {
+  min-width: 0;
+  max-width: 100%;
+  align-items: flex-start;
+}
+
+.taap-batch-ui-v2 .failed-tests-container .test-name-container {
+  min-width: 0;
+  max-width: 100%;
+  flex: 1;
+}
+
+.taap-batch-ui-v2 .failed-tests-container .test-name {
+  width: auto;
+  max-width: 100%;
+}
+
+.taap-batch-ui-v2
+  .failed-tests-container
+  .header-failure-labels
+  .taap-batch-ui-v2
+  .header-attempt-count {
+  min-width: 0;
+}
+
+.taap-batch-ui-v2 .failed-tests-container .header-attempt-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.taap-batch-ui-v2 .failed-tests-container .header-root-cause {
+  flex: none;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  align-items: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Undo global 120–150px caps so tickets use the full grid track (less dead space). */
+.taap-batch-ui-v2 .failed-tests-container
+  .header-root-cause
+  .root-cause-section {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  align-self: stretch;
+}
+
+.taap-batch-ui-v2 .failed-tests-container .header-center {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.taap-batch-ui-v2 .failed-tests-container .header-center .failure-section {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  justify-content: center;
+  padding-right: 0;
+  padding-left: var(--tests-table-gap);
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.taap-batch-ui-v2 .failed-tests-container .header-center .failure-detail {
+  width: 100%;
+  max-width: 100%;
+  align-items: center;
+}
+
+.taap-batch-ui-v2
+  .failed-tests-container
+  .header-center
+  .failure-text-container {
+  display: flex;
+  flex-direction: row;
+  flex: 1 1 0%;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  align-items: center;
+}
+
+.taap-batch-ui-v2 .failed-tests-container .header-center .failure-text {
+  flex: 1 1 0%;
+  min-width: 0;
+  width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--tests-table-failure-summary-line-clamp);
+  line-clamp: var(--tests-table-failure-summary-line-clamp);
+  overflow: hidden;
+  /*
+   * Hard cap = padding + N lines + borders − 1px (line-clamp alone can show a sliver of the next line).
+   * Keep vars in sync with failed-tests-table .failure-text font-size/padding in matching breakpoints.
+   */
+  max-height: calc(
+    (2 * var(--tests-table-failure-text-pad-y)) +
+    (
+      var(--tests-table-failure-summary-line-clamp) *
+      var(--tests-table-failure-text-fs) *
+      var(--tests-table-failure-text-lh)
+    ) +
+    2px -
+    1px
+  );
+}
+
+.taap-batch-ui-v2 .failed-tests-container .test-card {
+  min-width: var(--tests-table-min-grid-inline);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.taap-batch-ui-v2 .failed-tests-container .test-row:has(.checkbox-section) {
+  min-width: calc(
+    var(--tests-table-min-grid-inline) +
+    var(--tests-table-bulk-checkbox)
+  );
+}
+
+.taap-batch-ui-v2 .failed-tests-container .test-row {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/*
+ * One shared width for all rows so each `.card-header` grid resolves the same
+ * column tracks (failures line up). `max(100%, min)` keeps horizontal scroll when
+ * the wrapper is narrower than the table minimum.
+ */
+.taap-batch-ui-v2 .failed-tests-container .test-cards-container {
+  width: max(100%, var(--tests-table-min-grid-inline));
+  box-sizing: border-box;
+}
+
+.taap-batch-ui-v2
+  .failed-tests-container:has(.select-all-section)
+  .test-cards-container {
+  width: max(
+    100%,
+    calc(var(--tests-table-min-grid-inline) + var(--tests-table-bulk-checkbox))
+  );
+}
+
+.taap-batch-ui-v2 .failed-tests-container .cards-wrapper {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/*
+ * App `header.css` also targets `.header-right` (flex-end + gap) for the shell header — same class on
+ * test rows picks that up and shoves L3/manager to the end of the labels track.
+ */
+.taap-batch-ui-v2 .failed-tests-container .header-right {
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0;
+  justify-self: stretch;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* failed-tests-table uses flex-end here — stack L3/manager from the start of the labels column */
+.taap-batch-ui-v2 .failed-tests-container
+  .header-failure-labels
+  .header-right-content {
+  align-items: flex-start;
+}
+
+.taap-batch-ui-v2 .test-row.status-strip-pending {
+  border-left: 5px solid var(--color-gray-400);
+}
+
+.taap-batch-ui-v2 .test-row.status-strip-running {
+  border-left: 5px solid var(--color-yellow-300);
+  animation: rerun-shimmer 1.8s ease-in-out infinite;
+}
+
+.taap-batch-ui-v2 .test-row.status-strip-passed {
+  border-left: 5px solid var(--color-green-300);
+}
+
+.taap-batch-ui-v2 .test-row.status-strip-failed {
+  border-left: 5px solid var(--color-red-400);
+}
+
+.taap-batch-ui-v2 .test-row.rerunning {
+  border-left: 5px solid var(--color-yellow-300);
+  animation: rerun-shimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes rerun-shimmer {
+  0%,
+  100% {
+    border-left-color: var(--color-yellow-300);
+    box-shadow: inset 3px 0 6px -2px rgba(var(--color-yellow-300-rgb), 0.3);
+  }
+  50% {
+    border-left-color: var(--color-yellow-100);
+    box-shadow: inset 3px 0 12px -2px rgba(var(--color-yellow-200-rgb), 0.6);
+  }
+}
+
+.taap-batch-ui-v2 .native-checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--color-green-300);
+}
+
+.taap-batch-ui-v2 .header-attempt-count {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.taap-batch-ui-v2 .attempt-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  color: #4b5563;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.theme-dark .taap-batch-ui-v2 .attempt-count {
+  background: #4b5563;
+  color: #d1d5db;
+}
+
+/* Dark theme */
+.theme-dark .taap-batch-ui-v2
+  .failed-tests-container
+  .test-row.status-strip-pending {
+  border-left-color: var(--color-gray-300);
+}
+
+.theme-dark
+  .taap-batch-ui-v2
+  .failed-tests-container
+  .test-row.status-strip-running {
+  border-left-color: var(--color-yellow-200);
+}
+
+.theme-dark
+  .taap-batch-ui-v2
+  .failed-tests-container
+  .test-row.status-strip-passed {
+  border-left-color: var(--color-green-300);
+}
+
+.theme-dark
+  .taap-batch-ui-v2
+  .failed-tests-container
+  .test-row.status-strip-failed {
+  border-left-color: var(--color-red-400);
+}
+
+.theme-dark .taap-batch-ui-v2 .failed-tests-container .test-row.rerunning {
+  border-left-color: var(--color-yellow-200);
+}
+
+.theme-dark .taap-batch-ui-v2 .failed-tests-container .native-checkbox {
+  accent-color: var(--color-green-400);
+}
+
+.taap-batch-ui-v2 .checkbox-section {
+  padding: 0.5rem 0.4rem;
+}
+
+@media (max-width: 2000px) {
+  /*
+   * Global failed-tests-table rules set width: 100% on these for legacy flex rows.
+   * For ui-v2 grid, keep items filling their grid tracks (do not use width: auto).
+   */
+  .taap-batch-ui-v2 .failed-tests-container .card-header > .row-number-section,
+  .taap-batch-ui-v2 .failed-tests-container .card-header > .status-section,
+  .taap-batch-ui-v2 .failed-tests-container .header-left,
+  .taap-batch-ui-v2 .failed-tests-container .header-root-cause,
+  .taap-batch-ui-v2 .failed-tests-container .header-failure-labels {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 1200px) {
+  .taap-batch-ui-v2 .failed-tests-container {
+    --tests-table-col-test-meta-min: 150px;
+    --tests-table-col-root-cause-min: 64px;
+    --tests-table-col-root-cause-max: 9rem;
+    --tests-table-col-failure-min: 100px;
+    --tests-table-col-labels-min: 2.75rem;
+    --tests-table-strip-labels-w: 3rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .taap-batch-ui-v2 .failed-tests-container {
+    --tests-table-col-test-meta-min: 120px;
+    --tests-table-col-root-cause-min: 56px;
+    --tests-table-col-root-cause-max: 8rem;
+    --tests-table-col-failure-min: 80px;
+    --tests-table-col-labels-min: 2.5rem;
+    --tests-table-strip-reviewed-w: 1.75rem;
+    --tests-table-strip-labels-w: 2.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .taap-batch-ui-v2 .failed-tests-container {
+    --tests-table-min-grid-inline: 0;
+    /* failed-tests-table .failure-text @ 768px */
+    --tests-table-failure-text-fs: 0.75rem;
+  }
+
+  .taap-batch-ui-v2 .failed-tests-container .test-card {
+    min-width: 0;
+  }
+
+  .taap-batch-ui-v2 .failed-tests-container .test-row:has(.checkbox-section) {
+    min-width: 0;
+  }
+
+  .taap-batch-ui-v2 .failed-tests-container .test-cards-container {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .taap-batch-ui-v2 .failed-tests-container .card-header {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+
+  .taap-batch-ui-v2 .failed-tests-container .header-failure-labels {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--tests-table-gap);
+  }
+
+  .taap-batch-ui-v2 .failed-tests-container .header-center {
+    flex: none;
+    width: 100%;
+  }
+
+  .taap-batch-ui-v2 .failed-tests-container .header-right {
+    align-self: flex-end;
+  }
+
+  .taap-batch-ui-v2
+    .failed-tests-container
+    .header-failure-labels
+    .taap-batch-ui-v2
+    .header-attempt-count {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .taap-batch-ui-v2 .failed-tests-container {
+    /* failed-tests-table .failure-text @ 480px */
+    --tests-table-failure-text-fs: 0.7rem;
+    --tests-table-failure-text-pad-y: 0.2rem;
+  }
+}

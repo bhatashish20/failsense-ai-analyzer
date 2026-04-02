@@ -1,0 +1,1 @@
+ALTER TABLE "ui_tests"."test_info" ADD COLUMN "path" varchar(500);

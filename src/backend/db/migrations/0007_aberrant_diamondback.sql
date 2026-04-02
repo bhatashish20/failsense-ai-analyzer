@@ -1,0 +1,1 @@
+ALTER TABLE "ui_tests"."test_batches" ADD COLUMN "visible_in_reporting" boolean DEFAULT true NOT NULL;

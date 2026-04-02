@@ -1,0 +1,1 @@
+ALTER TABLE "ui_tests"."scheduled_runs" ADD COLUMN "paused_until" timestamp with time zone;

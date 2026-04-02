@@ -1,0 +1,13 @@
+DROP INDEX "ui_tests"."test_batches_start_time_index";
+DROP INDEX "ui_tests"."test_results_queued_time_index";
+DROP INDEX "ui_tests"."test_results_start_time_index";
+ALTER TABLE "ui_tests"."test_batches" ALTER COLUMN "start_time" SET DATA TYPE timestamp with time zone USING "start_time" AT TIME ZONE 'UTC';
+ALTER TABLE "ui_tests"."test_results" ALTER COLUMN "start_time" SET DATA TYPE timestamp with time zone USING "start_time" AT TIME ZONE 'UTC';
+ALTER TABLE "ui_tests"."test_results" ALTER COLUMN "end_time" SET DATA TYPE timestamp with time zone USING "end_time" AT TIME ZONE 'UTC';
+ALTER TABLE "ui_tests"."test_results" ALTER COLUMN "queued_time" SET DATA TYPE timestamp with time zone USING "queued_time" AT TIME ZONE 'UTC';
+ALTER TABLE "ui_tests"."test_results" ALTER COLUMN "dispatched_at" SET DATA TYPE timestamp with time zone USING "dispatched_at" AT TIME ZONE 'UTC';
+CREATE INDEX "test_results_dispatched_at_index" ON "ui_tests"."test_results" USING btree ("dispatched_at" timestamptz_ops);
+CREATE INDEX "test_results_end_time_index" ON "ui_tests"."test_results" USING btree ("end_time" timestamptz_ops);
+CREATE INDEX "test_batches_start_time_index" ON "ui_tests"."test_batches" USING btree ("start_time" timestamptz_ops);
+CREATE INDEX "test_results_queued_time_index" ON "ui_tests"."test_results" USING btree ("queued_time" timestamptz_ops);
+CREATE INDEX "test_results_start_time_index" ON "ui_tests"."test_results" USING btree ("start_time" timestamptz_ops);

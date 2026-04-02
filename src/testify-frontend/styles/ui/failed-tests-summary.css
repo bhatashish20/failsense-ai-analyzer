@@ -1,0 +1,200 @@
+.test-summary {
+  background-color: var(--color-white-100);
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-white-400);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+}
+
+.test-summary .summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.test-summary .summary-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-gray-200);
+}
+
+.test-summary .summary-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-black-200);
+}
+.test-summary .progress-text {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-gray-800);
+}
+
+/* Inline summary row layout to match recent run cards */
+.test-summary .single-line-layout {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.test-summary .single-line-layout .summary-row {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.test-summary .single-line-layout .summary-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-direction: row; /* override column stack */
+}
+
+.test-summary .single-line-layout .summary-label {
+  font-size: 0.875rem;
+  color: var(--color-gray-400);
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 400;
+}
+
+.test-summary .single-line-layout .summary-value,
+.test-summary .single-line-layout .environment-badge,
+.test-summary .single-line-layout .track-badge,
+.test-summary .single-line-layout .progress-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-black-100);
+}
+
+.theme-dark .test-summary .single-line-layout .summary-label {
+  color: var(--color-gray-100);
+}
+
+.theme-dark .test-summary .single-line-layout .summary-value,
+.theme-dark .test-summary .single-line-layout .environment-badge,
+.theme-dark .test-summary .single-line-layout .track-badge,
+.theme-dark .test-summary .single-line-layout .progress-text,
+.theme-dark .test-summary .single-line-layout .pass-rate-badge {
+  color: var(--color-white-200);
+}
+
+.test-summary .single-line-layout .environment-badge,
+.test-summary .single-line-layout .track-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background-color: var(--color-white-400);
+}
+
+.test-summary .single-line-layout .pass-rate-badge {
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background-color: var(--color-white-400);
+  border: 1px solid var(--color-white-400);
+  color: var(--color-black-100);
+}
+
+.theme-dark .test-summary .single-line-layout .environment-badge,
+.theme-dark .test-summary .single-line-layout .track-badge {
+  background: rgba(var(--color-gray-900-rgb), 0.85);
+  border: 1px solid rgba(var(--color-gray-600-rgb), 0.55);
+}
+
+.theme-dark .test-summary .single-line-layout .pass-rate-badge {
+  background: rgba(var(--color-gray-900-rgb), 0.85);
+  border: 1px solid rgba(var(--color-gray-600-rgb), 0.55);
+  color: var(--color-white-200);
+}
+
+.theme-dark
+  .test-summary
+  .single-line-layout
+  .pass-rate-badge.official-pass-rate {
+  background: rgba(var(--color-gray-900-rgb), 0.95);
+  border: 1px solid rgba(var(--color-gray-600-rgb), 0.6);
+  color: var(--color-black-500);
+}
+
+.theme-dark .test-summary .single-line-layout .progress-bar {
+  background: rgba(var(--color-gray-900-rgb), 0.85);
+  border: 1px solid rgba(var(--color-gray-600-rgb), 0.55);
+}
+
+.test-summary .single-line-layout .progress-bar {
+  width: 90px;
+  height: 8px;
+  background-color: var(--color-white-400);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.test-summary .single-line-layout .progress-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.test-summary .single-line-layout .progress-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-black-100);
+  min-width: 3rem;
+}
+
+.single-line-layout .progress-bar {
+  width: 80px;
+  height: 8px;
+  background-color: var(--color-white-400);
+  border-radius: 9999px;
+  overflow: hidden;
+  margin: 0 0.5rem;
+}
+
+/* Dark theme variants */
+.theme-dark .test-summary {
+  background-color: var(--color-black-100);
+  border: 1px solid rgba(var(--color-gray-600-rgb), 0.6);
+  box-shadow: 0 24px 46px rgba(var(--color-black-300-rgb), 0.6);
+}
+
+.theme-dark .summary-label {
+  color: var(--color-gray-200);
+}
+
+.theme-dark .summary-value {
+  color: var(--color-white-400);
+}
+
+.theme-dark .environment-badge,
+.theme-dark .track-badge {
+  background: rgba(var(--color-gray-900-rgb), 0.85);
+  border: 1px solid rgba(var(--color-gray-600-rgb), 0.55);
+  color: var(--color-white-200);
+}
+
+.theme-dark .progress-bar {
+  background: rgba(var(--color-gray-900-rgb), 0.85);
+  border: 1px solid rgba(var(--color-gray-600-rgb), 0.55);
+}
+
+.theme-dark .progress-text {
+  color: var(--color-white-400);
+}
+
+.theme-dark .pass-rate-badge {
+  box-shadow: 0 12px 32px rgba(var(--color-black-300-rgb), 0.55);
+}
+
+/* Above .filters-row-wrapper (z-index: 60) so start-time tooltips are not covered */
+.test-results-container .test-summary {
+  position: relative;
+  z-index: 70;
+}
+
+.test-results-container .test-summary .start-time-info-content {
+  z-index: 71;
+}

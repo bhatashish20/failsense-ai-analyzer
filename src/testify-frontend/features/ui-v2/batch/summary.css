@@ -1,0 +1,206 @@
+/* ui-v2 Summary overrides and new layout classes */
+
+.taap-batch-ui-v2 .test-summary {
+  position: relative;
+  /* Above .filters-row-wrapper (z-index: 60) so Start time tooltips are not covered */
+  z-index: 70;
+  padding: 1rem 1.25rem;
+}
+
+.taap-batch-ui-v2 .test-summary .start-time-info-content {
+  z-index: 71;
+}
+
+/* ===================== Grouped Layout ===================== */
+
+.taap-batch-ui-v2 .test-summary .summary-groups {
+  display: flex;
+  align-items: stretch;
+  gap: 1.25rem;
+}
+
+.taap-batch-ui-v2 .test-summary .summary-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.taap-batch-ui-v2 .test-summary .summary-group-label {
+  font-size: 0.675rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-black-200);
+}
+
+.taap-batch-ui-v2 .test-summary .summary-group-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem 1rem;
+}
+
+.taap-batch-ui-v2 .test-summary .summary-divider {
+  width: 1px;
+  align-self: stretch;
+  background-color: var(--color-white-400);
+  flex-shrink: 0;
+}
+
+/* ===================== Summary Items ===================== */
+
+.taap-batch-ui-v2 .test-summary .summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.taap-batch-ui-v2 .test-summary .summary-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--color-gray-300);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.taap-batch-ui-v2 .test-summary .summary-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-black-200);
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+}
+
+/* ===================== Colored Count Values ===================== */
+
+.taap-batch-ui-v2 .test-summary .count-rerunning {
+  color: var(--color-yellow-300);
+}
+
+/* ===================== Badges ===================== */
+
+.taap-batch-ui-v2 .test-summary .environment-badge,
+.taap-batch-ui-v2 .test-summary .track-badge {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-black-100);
+  padding: 0.15rem 0.6rem;
+  border-radius: 9999px;
+  background-color: var(--color-white-400);
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+}
+
+.taap-batch-ui-v2 .test-summary .pass-rate-badge {
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: 9999px;
+  border: 1px solid;
+  color: var(--color-black-100);
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+}
+
+.taap-batch-ui-v2 .test-summary .summary-label.reviewed-warning {
+  color: var(--color-red-400);
+  font-weight: 600;
+}
+
+/* ===================== Progress ===================== */
+
+.taap-batch-ui-v2 .test-summary .progress-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 1.5rem;
+}
+
+.taap-batch-ui-v2 .test-summary .progress-bar {
+  width: 80px;
+  height: 7px;
+  background-color: var(--color-white-400);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.taap-batch-ui-v2 .test-summary .progress-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.taap-batch-ui-v2 .test-summary .progress-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-gray-800);
+}
+
+/* ===================== Dark Theme ===================== */
+
+.theme-dark .taap-batch-ui-v2 .test-summary .summary-group-label {
+  color: var(--color-gray-100);
+}
+
+.theme-dark .taap-batch-ui-v2 .test-summary .summary-label {
+  color: var(--color-gray-200);
+}
+
+.theme-dark .taap-batch-ui-v2 .test-summary .summary-value {
+  color: var(--color-white-200);
+}
+
+.theme-dark .taap-batch-ui-v2 .test-summary .summary-divider {
+  background-color: rgba(var(--color-gray-600-rgb), 0.5);
+}
+
+.theme-dark .taap-batch-ui-v2 .test-summary .environment-badge,
+.theme-dark .taap-batch-ui-v2 .test-summary .track-badge {
+  background: rgba(var(--color-gray-900-rgb), 0.85);
+  border: 1px solid rgba(var(--color-gray-600-rgb), 0.55);
+  color: var(--color-white-200);
+}
+
+.theme-dark .taap-batch-ui-v2 .test-summary .pass-rate-badge {
+  background: rgba(var(--color-gray-900-rgb), 0.85);
+  border: 1px solid rgba(var(--color-gray-600-rgb), 0.55);
+  color: var(--color-white-200);
+}
+
+.theme-dark
+  .taap-batch-ui-v2
+  .test-summary
+  .pass-rate-badge.official-pass-rate {
+  background: rgba(var(--color-gray-900-rgb), 0.95);
+  border: 1px solid rgba(var(--color-gray-600-rgb), 0.6);
+  color: var(--color-black-500);
+}
+
+.theme-dark
+  .taap-batch-ui-v2
+  .test-summary
+  .pass-rate-badge.reviewed-rate-badge {
+  background: rgba(var(--color-gray-900-rgb), 0.95);
+  border: 1px solid rgba(var(--color-gray-600-rgb), 0.6);
+  color: var(--color-black-500);
+}
+
+.theme-dark .taap-batch-ui-v2 .test-summary .summary-label.reviewed-warning {
+  color: var(--color-red-300);
+}
+
+.theme-dark .taap-batch-ui-v2 .test-summary .progress-bar {
+  background: rgba(var(--color-gray-900-rgb), 0.85);
+  border: 1px solid rgba(var(--color-gray-600-rgb), 0.55);
+}
+
+.theme-dark .taap-batch-ui-v2 .test-summary .progress-text {
+  color: var(--color-white-200);
+}
+
+.theme-dark .taap-batch-ui-v2 .test-summary .count-rerunning {
+  color: var(--color-yellow-200);
+}

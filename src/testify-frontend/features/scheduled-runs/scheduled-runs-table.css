@@ -1,0 +1,338 @@
+/* ===================== Table Wrapper ===================== */
+.sr-table-wrapper {
+  background: var(--color-white-100);
+  border: 1px solid var(--color-white-400);
+  border-radius: 1rem;
+  box-shadow: 0 20px 40px rgba(var(--color-black-200-rgb), 0.08);
+  overflow-x: auto;
+}
+
+.theme-dark .sr-table-wrapper {
+  background: var(--color-gray-900);
+  border-color: var(--color-gray-800);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* ===================== Table ===================== */
+/* Fixed layout + identical widths on shared classes keeps Name…Next Run aligned
+   across UI 2.0, UI, and API tables. */
+.sr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  table-layout: fixed;
+}
+
+.sr-table th.sr-col-name,
+.sr-table td.sr-col-name {
+  width: 13rem;
+  min-width: 13rem;
+  max-width: 13rem;
+  box-sizing: border-box;
+}
+
+.sr-table td.sr-col-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sr-table th.sr-col-status,
+.sr-table td.sr-col-status {
+  width: 7.5rem;
+  min-width: 7.5rem;
+  max-width: 7.5rem;
+  box-sizing: border-box;
+}
+
+.sr-table th.sr-col-schedule,
+.sr-table td.sr-col-schedule {
+  width: 17rem;
+  min-width: 17rem;
+  max-width: 17rem;
+  box-sizing: border-box;
+  vertical-align: top;
+  overflow: visible;
+}
+
+.sr-table td.sr-col-schedule .sr-cron-human-row {
+  max-width: 100%;
+}
+
+.sr-table td.sr-col-schedule .sr-cron-human {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.sr-table td.sr-col-schedule .sr-cron-raw {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sr-table th.sr-col-last-run,
+.sr-table td.sr-col-last-run,
+.sr-table th.sr-col-next-run,
+.sr-table td.sr-col-next-run {
+  width: 11rem;
+  min-width: 11rem;
+  max-width: 11rem;
+  box-sizing: border-box;
+}
+
+.sr-table td .sr-env-badge,
+.sr-table td .sr-type-badge,
+.sr-table td .sr-branch {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sr-table td > code.sr-cron-raw {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.sr-table thead {
+  background: var(--color-white-200);
+  border-bottom: 2px solid var(--color-white-400);
+}
+
+.theme-dark .sr-table thead {
+  background: var(--color-black-200);
+  border-bottom-color: var(--color-gray-800);
+}
+
+.sr-table th {
+  padding: 0.875rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-gray-500);
+  white-space: nowrap;
+}
+
+.theme-dark .sr-table th {
+  color: var(--color-gray-200);
+}
+
+.sr-table td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--color-white-300);
+  vertical-align: middle;
+}
+
+.theme-dark .sr-table td {
+  border-bottom-color: var(--color-gray-800);
+  color: var(--color-gray-100);
+}
+
+.sr-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sr-table tbody tr:hover,
+.sr-table tbody tr:focus-within {
+  position: relative;
+  z-index: 2;
+  background: rgba(var(--color-green-300-rgb), 0.04);
+}
+
+.theme-dark .sr-table tbody tr:hover,
+.theme-dark .sr-table tbody tr:focus-within {
+  background: rgba(var(--color-green-300-rgb), 0.06);
+}
+
+/* ===================== Cell Styles ===================== */
+.sr-cell-name {
+  font-weight: 600;
+  color: var(--color-black-100);
+  white-space: nowrap;
+}
+
+.theme-dark .sr-cell-name {
+  color: var(--color-white-200);
+}
+
+.sr-cell-date {
+  white-space: nowrap;
+  color: var(--color-gray-500);
+  font-size: 0.8125rem;
+}
+
+.theme-dark .sr-cell-date {
+  color: var(--color-gray-200);
+}
+
+/* ===================== Status Badge ===================== */
+.sr-status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.sr-status-enabled {
+  background: rgba(var(--color-green-300-rgb), 0.15);
+  color: var(--color-green-500);
+  border: 1px solid rgba(var(--color-green-300-rgb), 0.25);
+}
+
+.theme-dark .sr-status-enabled {
+  color: var(--color-green-300);
+}
+
+.sr-status-disabled {
+  background: rgba(var(--color-gray-400-rgb), 0.12);
+  color: var(--color-gray-500);
+  border: 1px solid rgba(var(--color-gray-400-rgb), 0.2);
+}
+
+.theme-dark .sr-status-disabled {
+  color: var(--color-gray-200);
+  border-color: rgba(var(--color-gray-400-rgb), 0.35);
+}
+
+.sr-status-paused {
+  background: rgba(var(--color-yellow-300-rgb), 0.15);
+  color: var(--color-yellow-300);
+  border: 1px solid rgba(var(--color-yellow-300-rgb), 0.3);
+}
+
+/* ===================== Cron Display ===================== */
+.sr-cron-human-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.125rem;
+}
+
+.sr-cron-human-row .sr-cron-human {
+  display: inline;
+  margin-bottom: 0;
+}
+
+.sr-cron-human {
+  display: block;
+  font-weight: 500;
+  color: var(--color-black-100);
+  margin-bottom: 0.125rem;
+  white-space: nowrap;
+}
+
+.theme-dark .sr-cron-human {
+  color: var(--color-white-200);
+}
+
+.sr-cron-raw {
+  display: block;
+  font-size: 0.6875rem;
+  color: var(--color-gray-500);
+  background: rgba(var(--color-gray-400-rgb), 0.08);
+  padding: 0.125rem 0.5rem;
+  border-radius: 4px;
+  font-family: "SF Mono", "Fira Code", monospace;
+  width: fit-content;
+}
+
+.theme-dark .sr-cron-raw {
+  background: rgba(var(--color-gray-400-rgb), 0.18);
+  color: var(--color-gray-200);
+}
+
+/* ===================== Environment, Type & Branch Badges ===================== */
+.sr-env-badge,
+.sr-type-badge,
+.sr-branch {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  background-color: var(--color-white-400);
+  color: var(--color-black-100);
+}
+
+.theme-dark .sr-env-badge,
+.theme-dark .sr-type-badge,
+.theme-dark .sr-branch {
+  background-color: rgba(var(--color-gray-600-rgb), 0.55);
+  color: var(--color-white-200);
+}
+
+/* ===================== Paths ===================== */
+.sr-paths-empty {
+  color: var(--color-gray-400);
+}
+
+.theme-dark .sr-paths-empty {
+  color: var(--color-gray-200);
+}
+
+.sr-paths-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  max-width: 200px;
+}
+
+.sr-path-chip {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  background: rgba(var(--color-gray-400-rgb), 0.08);
+  border: 1px solid rgba(var(--color-gray-400-rgb), 0.12);
+  border-radius: 4px;
+  font-size: 0.6875rem;
+  font-family: "SF Mono", "Fira Code", monospace;
+  color: var(--color-gray-600);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+
+.theme-dark .sr-path-chip {
+  background: rgba(var(--color-gray-400-rgb), 0.18);
+  color: var(--color-gray-200);
+  border-color: rgba(var(--color-gray-400-rgb), 0.3);
+}
+
+/* ===================== Row Selection ===================== */
+.sr-table th.sr-cell-select,
+.sr-table td.sr-cell-select {
+  width: 2.5rem;
+  min-width: 2.5rem;
+  max-width: 2.5rem;
+  box-sizing: border-box;
+}
+
+.sr-cell-select {
+  text-align: center;
+  padding-left: 0.75rem !important;
+  padding-right: 0 !important;
+}
+
+.sr-radio {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--color-green-400);
+  cursor: pointer;
+  margin: 0;
+}
+
+.sr-row-selected {
+  background: rgba(var(--color-green-300-rgb), 0.08) !important;
+}
+
+.theme-dark .sr-row-selected {
+  background: rgba(var(--color-green-300-rgb), 0.12) !important;
+}

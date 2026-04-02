@@ -1,0 +1,35 @@
+### node.js ###
+node_modules/
+
+### Build output ###
+dist/
+**/dist/
+dist-backend/
+
+# IDE
+.vscode/
+.cursor/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### Maven ###
+.mvn
+
+### System files ###
+.DS_Store
+
+# Environment variables
+.env
+.env.jira
+.env.local
+
+# Playwright
+playwright-report/
+test-results/
+
+# MCP
+.playwright-mcp/

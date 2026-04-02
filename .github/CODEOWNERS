@@ -1,0 +1,6 @@
+# The last matching pattern takes precedence over previous patterns.
+
+# Changes to the any file must be approved by the specified users.
+* @aupugh @brliddell
+
+.github/PULL_REQUEST_TEMPLATE.md

@@ -1,0 +1,319 @@
+/* ===================== Scheduled Runs Page ===================== */
+.sr-container {
+  width: 100%;
+  padding: 1.5rem 2rem;
+}
+
+.sr-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.sr-header--toolbar {
+  justify-content: flex-end;
+}
+
+.sr-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ===================== Section ===================== */
+.sr-section {
+  margin-bottom: 3rem;
+}
+
+.sr-section:last-child {
+  margin-bottom: 0;
+}
+
+.sr-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding-left: 1rem;
+}
+
+.sr-section-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.sr-section-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-black-100);
+}
+
+.theme-dark .sr-section-title {
+  color: var(--color-white-200);
+}
+
+/* ===================== Empty State ===================== */
+.sr-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  color: var(--color-gray-400);
+  gap: 1rem;
+}
+
+.sr-empty p {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* ===================== Error State ===================== */
+.sr-error {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: rgba(var(--color-red-300-rgb), 0.1);
+  border: 1px solid rgba(var(--color-red-300-rgb), 0.25);
+  border-radius: 0.75rem;
+  color: var(--color-red-400);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.sr-retry-btn {
+  margin-left: auto;
+  padding: 0.375rem 1rem;
+  background: var(--color-red-400);
+  color: var(--color-white-100);
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  white-space: nowrap;
+}
+
+.sr-retry-btn:hover {
+  background: var(--color-red-500);
+}
+
+/* ===================== Icon-only Buttons ===================== */
+.sr-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  padding: 0;
+  border: 1px solid var(--color-white-400);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: var(--color-white-100);
+  color: var(--color-gray-600);
+}
+
+.sr-btn-icon:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.sr-btn-icon.sr-btn-add {
+  background: linear-gradient(
+    135deg,
+    var(--color-green-300),
+    var(--color-green-400)
+  );
+  color: var(--color-white-100);
+  border-color: transparent;
+}
+
+.sr-btn-icon.sr-btn-add:hover {
+  background: linear-gradient(
+    135deg,
+    var(--color-green-400),
+    var(--color-green-500)
+  );
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(var(--color-green-300-rgb), 0.25);
+}
+
+.sr-btn-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 2.125rem;
+  padding: 0 14px;
+  border-radius: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid rgba(var(--color-green-300-rgb), 0.3);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sr-btn-trigger:not(:disabled) {
+  background: rgba(var(--color-green-300-rgb), 0.12);
+  color: var(--color-green-400);
+}
+
+.sr-btn-trigger:hover:not(:disabled) {
+  background: rgba(var(--color-green-300-rgb), 0.22);
+}
+
+.sr-btn-trigger:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sr-btn-icon.sr-btn-edit:hover:not(:disabled) {
+  background: rgba(var(--color-gray-400-rgb), 0.12);
+  color: var(--color-gray-600);
+  border-color: rgba(var(--color-gray-400-rgb), 0.3);
+}
+
+.sr-btn-icon.sr-btn-delete:not(:disabled) {
+  background: rgba(var(--color-red-300-rgb), 0.12);
+  color: var(--color-red-400);
+}
+
+.sr-btn-icon.sr-btn-delete:hover:not(:disabled) {
+  background: rgba(var(--color-red-300-rgb), 0.2);
+}
+
+.theme-dark .sr-btn-icon {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--color-gray-900-rgb), 0.92),
+    rgba(var(--color-black-100-rgb), 0.92)
+  );
+  border-color: rgba(var(--color-gray-500-rgb), 0.6);
+  color: var(--color-white-200);
+  box-shadow: 0 2px 8px rgba(var(--color-black-300-rgb), 0.4);
+}
+
+.theme-dark .sr-btn-icon:hover:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--color-gray-600-rgb), 0.95),
+    rgba(var(--color-gray-800-rgb), 0.95)
+  );
+  border-color: rgba(var(--color-gray-400-rgb), 0.75);
+  transform: translateY(-1px);
+}
+
+.theme-dark .sr-btn-icon:disabled {
+  opacity: 0.65;
+  color: var(--color-gray-200);
+}
+
+.theme-dark .sr-btn-icon.sr-btn-add {
+  background: linear-gradient(
+    135deg,
+    var(--color-green-300),
+    var(--color-green-400)
+  );
+  color: var(--color-white-100);
+  border-color: transparent;
+}
+
+.theme-dark .sr-btn-trigger:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--color-gray-900-rgb), 0.92),
+    rgba(var(--color-black-100-rgb), 0.92)
+  );
+  color: var(--color-green-300);
+  border-color: rgba(var(--color-green-300-rgb), 0.5);
+  box-shadow: 0 2px 8px rgba(var(--color-black-300-rgb), 0.4);
+}
+
+.theme-dark .sr-btn-trigger:hover:not(:disabled) {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--color-gray-600-rgb), 0.95),
+    rgba(var(--color-gray-800-rgb), 0.95)
+  );
+  border-color: rgba(var(--color-green-300-rgb), 0.7);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(var(--color-green-300-rgb), 0.15);
+}
+
+.theme-dark .sr-btn-trigger:disabled {
+  background: rgba(var(--color-gray-900-rgb), 0.7);
+  border-color: rgba(var(--color-gray-500-rgb), 0.5);
+  color: var(--color-gray-200);
+  opacity: 0.65;
+}
+
+.theme-dark .sr-btn-icon.sr-btn-edit:not(:disabled) {
+  color: var(--color-gray-200);
+  border-color: rgba(var(--color-gray-400-rgb), 0.4);
+}
+
+.theme-dark .sr-btn-icon.sr-btn-edit:hover:not(:disabled) {
+  border-color: rgba(var(--color-gray-400-rgb), 0.7);
+}
+
+.theme-dark .sr-btn-icon.sr-btn-delete:not(:disabled) {
+  color: var(--color-red-300);
+  border-color: rgba(var(--color-red-300-rgb), 0.4);
+}
+
+.theme-dark .sr-btn-icon.sr-btn-delete:hover:not(:disabled) {
+  border-color: rgba(var(--color-red-300-rgb), 0.7);
+}
+
+/* ===================== Pause / Resume Buttons ===================== */
+.sr-btn-pause,
+.sr-btn-resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.sr-btn-pause {
+  background: rgba(var(--color-yellow-300-rgb), 0.15);
+  color: var(--color-yellow-300);
+  border: 1px solid rgba(var(--color-yellow-300-rgb), 0.3);
+}
+
+.sr-btn-pause:hover {
+  background: rgba(var(--color-yellow-300-rgb), 0.25);
+  transform: translateY(-1px);
+}
+
+.sr-btn-resume {
+  background: rgba(var(--color-green-300-rgb), 0.15);
+  color: var(--color-green-500);
+  border: 1px solid rgba(var(--color-green-300-rgb), 0.3);
+}
+
+.sr-btn-resume:hover:not(:disabled) {
+  background: rgba(var(--color-green-300-rgb), 0.25);
+  transform: translateY(-1px);
+}
+
+.sr-btn-resume:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.theme-dark .sr-btn-resume {
+  color: var(--color-green-300);
+}

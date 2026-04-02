@@ -1,0 +1,104 @@
+/* ===================== Standardized Colors ===================== */
+:root {
+  /* Green */
+  --color-green-600: #065f4666;
+  --color-green-600-rgb: 6, 95, 70;
+  --color-green-500: #065f46;
+  --color-green-500-rgb: 6, 95, 70;
+  --color-green-400: #059669;
+  --color-green-400-rgb: 5, 150, 105;
+  --color-green-300: #10b981;
+  --color-green-300-rgb: 16, 185, 129;
+  --color-green-200: #bbf7d0;
+  --color-green-200-rgb: 187, 247, 208;
+  --color-green-100: #e6f9f3;
+  --color-green-100-rgb: 230, 249, 243;
+  /* Red */
+  --color-red-700: #7f1d1d66;
+  --color-red-700-rgb: 127, 29, 29;
+  --color-red-600: #f871718c;
+  --color-red-600-rgb: 248, 113, 113;
+  --color-red-500: #7f1d1d;
+  --color-red-500-rgb: 127, 29, 29;
+  --color-red-400: #e53e3e;
+  --color-red-400-rgb: 229, 62, 62;
+  --color-red-300: #f87171;
+  --color-red-300-rgb: 248, 113, 113;
+  --color-red-200: #fecaca;
+  --color-red-200-rgb: 254, 202, 202;
+  --color-red-100: #fee2e2;
+  --color-red-100-rgb: 254, 226, 226;
+  /* Blue */
+  --color-blue-400: #232360;
+  --color-blue-400-rgb: 35, 35, 96;
+  --color-blue-300: #1d4ed8;
+  --color-blue-300-rgb: 29, 78, 216;
+  --color-blue-200: #1976d2;
+  --color-blue-200-rgb: 25, 118, 210;
+  --color-blue-100: #7dcfff;
+  --color-blue-100-rgb: 125, 207, 255;
+  /* Purple */
+  --color-purple-300: #a5b4fc;
+  --color-purple-300-rgb: 165, 180, 252;
+  /* Black */
+  --color-black-500: #000000;
+  --color-black-500-rgb: 0, 0, 0;
+  --color-black-400: #030712;
+  --color-black-400-rgb: 3, 7, 18;
+  --color-black-300: #080e1d;
+  --color-black-300-rgb: 8, 14, 29;
+  --color-black-200: #0f172a;
+  --color-black-200-rgb: 15, 23, 42;
+  --color-black-100: #111827;
+  --color-black-100-rgb: 17, 24, 39;
+  --color-black-100-alpha: #111827f0;
+  /* Gray */
+  --color-gray-1000-alpha-90: rgba(30, 41, 59, 0.9);
+  --color-gray-900: #1e293b;
+  --color-gray-900-rgb: 30, 41, 59;
+  --color-gray-800: #2d3748;
+  --color-gray-800-rgb: 45, 55, 72;
+  --color-gray-700: #334155;
+  --color-gray-700-rgb: 51, 65, 85;
+  --color-gray-600: #3b4968;
+  --color-gray-600-rgb: 59, 73, 104;
+  --color-gray-500: #475574;
+  --color-gray-500-rgb: 71, 85, 116;
+  --color-gray-400: #6b7280;
+  --color-gray-400-rgb: 107, 114, 128;
+  --color-gray-300: #767676;
+  --color-gray-300-rgb: 118, 118, 118;
+  --color-gray-200: #9ca3af;
+  --color-gray-200-rgb: 156, 163, 175;
+  --color-gray-100: #cbd5e0;
+  --color-gray-100-rgb: 203, 213, 224;
+  /* Login */
+  --color-login-bg-dark: radial-gradient(
+    circle at top right,
+    #1e293bf5,
+    #0f172af5 55%,
+    #080e1dfa
+  );
+  /* White */
+  --color-white-400: #f3f4f6;
+  --color-white-400-rgb: 243, 244, 246;
+  --color-white-300: #f5f5f5;
+  --color-white-300-rgb: 245, 245, 245;
+  --color-white-200: #f8fafc;
+  --color-white-200-rgb: 248, 250, 252;
+  --color-white-100: #ffffff;
+  --color-white-100-rgb: 255, 255, 255;
+  /* Yellow */
+  --color-yellow-300: #f59e0b;
+  --color-yellow-300-rgb: 245, 158, 11;
+  --color-yellow-200: #fbbf24;
+  --color-yellow-200-rgb: 251, 191, 36;
+  --color-yellow-100: #fef3c7;
+  --color-yellow-100-rgb: 254, 243, 199;
+  /* Yellow gradient */
+  --color-yellow-gradient: linear-gradient(
+    90deg,
+    rgb(var(--color-yellow-200-rgb)),
+    rgb(var(--color-yellow-300-rgb))
+  );
+}

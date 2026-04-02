@@ -1,0 +1,58 @@
+.scroll-to-top-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    var(--color-green-300),
+    var(--color-green-400)
+  );
+  color: var(--color-green-100);
+  border: none;
+  box-shadow: 0 12px 24px rgba(var(--color-green-300-rgb), 0.35);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  opacity: 0.9;
+}
+
+.scroll-to-top-btn:hover {
+  background: linear-gradient(
+    135deg,
+    var(--color-green-400),
+    var(--color-green-500)
+  );
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+.scroll-to-top-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(var(--color-green-300-rgb), 0.35);
+}
+
+.scroll-to-top-btn:active {
+  transform: translateY(1px);
+}
+
+/* Animation for the button appearing */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 0.8;
+    transform: translateY(0);
+  }
+}
+
+.scroll-to-top-btn {
+  animation: fadeIn 0.3s ease;
+}
